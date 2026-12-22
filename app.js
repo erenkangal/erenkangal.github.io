@@ -66,24 +66,12 @@ const app = Vue.createApp({
         }
       ],
 
-      // PLAYWRIGHT (shown as a test report)
-      playwrightReport: {
-        file: "playwright.spec.ts",
-        checks: [
-          "writes end-to-end web tests in TypeScript",
-          "tests APIs alongside the UI",
-          "keeps suites readable with the Page Object Model",
-          "runs them in CI",
-          "reports the results"
-        ]
-      },
-
       // SKILLS
       skills: [
         {
           title: "Testing",
           items: [
-            { name: "Playwright", level: "Advanced" },
+            { name: "Playwright", level: "Advanced", highlight: true },
             { name: "Selenium", level: "Intermediate" },
             { name: "SOAP UI", level: "Intermediate" },
             { name: "JUnit", level: "Intermediate" },
@@ -237,18 +225,6 @@ const app = Vue.createApp({
   },
 
   computed: {
-    // Playwright gets its own block; every other skill stays in the lists
-    mainSkill() {
-      return this.skills.flatMap(category => category.items).find(item => item.name === "Playwright");
-    },
-
-    otherSkills() {
-      return this.skills.map(category => ({
-        ...category,
-        items: category.items.filter(item => item !== this.mainSkill)
-      }));
-    },
-
     hasActiveFilters() {
       return this.projectFilters.search !== "" || this.projectFilters.technology !== "all";
     },
