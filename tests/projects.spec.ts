@@ -22,3 +22,13 @@ test('clearing the filters brings every project back', async ({ portfolio, page 
   await expect(portfolio.projectTitles).toHaveText(all);
   await expect(portfolio.search).toHaveValue('');
 });
+
+test('every project shows its logos, with Playwright first', async ({ portfolio }) => {
+  const logos = portfolio.projectLogos;
+  await expect(logos.first()).toHaveAttribute('src', 'images/logos/playwright.svg');
+  await expect(logos).toHaveCount(10);
+  for (const logo of await logos.all()) {
+    await logo.scrollIntoViewIfNeeded();
+    await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+});

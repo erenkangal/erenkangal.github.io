@@ -16,6 +16,7 @@ export class PortfolioPage {
   readonly technology: Locator;
   readonly clearFilters: Locator;
   readonly projectTitles: Locator;
+  readonly projectLogos: Locator;
 
   readonly name: Locator;
   readonly email: Locator;
@@ -36,6 +37,7 @@ export class PortfolioPage {
     this.technology = page.getByRole('combobox', { name: 'Technology' });
     this.clearFilters = page.getByRole('button', { name: 'Clear Filters' });
     this.projectTitles = page.getByRole('article').getByRole('heading');
+    this.projectLogos = page.locator('.projectLogos img');
 
     this.name = page.getByRole('textbox', { name: 'Name' });
     this.email = page.getByRole('textbox', { name: 'Email' });
