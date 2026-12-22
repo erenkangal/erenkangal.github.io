@@ -9,6 +9,8 @@ export class PortfolioPage {
   readonly menu: Locator;
   readonly themeButton: Locator;
   readonly cvLinks: Locator;
+  readonly portrait: Locator;
+  readonly storyWords: Locator;
 
   readonly search: Locator;
   readonly technology: Locator;
@@ -27,6 +29,8 @@ export class PortfolioPage {
     this.menu = page.getByRole('navigation', { name: 'Main' });
     this.themeButton = page.getByRole('button', { name: 'Dark theme' });
     this.cvLinks = page.getByRole('group', { name: 'Download my CV' }).getByRole('link');
+    this.portrait = page.getByRole('img', { name: 'Portrait of Eren Kangal' });
+    this.storyWords = page.locator('.about-story span');
 
     this.search = page.getByRole('searchbox', { name: 'Search' });
     this.technology = page.getByRole('combobox', { name: 'Technology' });

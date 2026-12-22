@@ -20,3 +20,17 @@ for (const width of [360, 820, 1440]) {
     expect(overflow).toBe(0);
   });
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test.describe(`About text in the ${colorScheme} theme`, () => {
+    test.use({ colorScheme });
+
+    test('is readable before it darkens', async ({ portfolio }) => {
+      const { violations } = await new AxeBuilder({ page: portfolio.page })
+        .include('.about-story')
+        .withRules('color-contrast')
+        .analyze();
+      expect(violations).toEqual([]);
+    });
+  });
+}
