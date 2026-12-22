@@ -399,7 +399,8 @@ const app = Vue.createApp({
 
   watch: {
     isDarkMode(newVal) {
-      localStorage.setItem("darkMode", newVal);
+      // Storage can be blocked by the browser; the theme still switches
+      try { localStorage.setItem("darkMode", newVal); } catch (e) {}
     }
   }
 });
