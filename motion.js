@@ -25,6 +25,7 @@
     const steps = [[0.42, 0.53], [0.55, 0.65], [0.67, 0.77], [0.79, 0.89]];
     let current = -1;
     let frame = 0;
+    let last = 0;
 
     const paint = p => {
       const set = (name, value) => pin.style.setProperty(name, value.toFixed(4));
@@ -49,16 +50,21 @@
 
     const target = () => progress(window.scrollY, root.offsetTop, root.offsetTop + root.offsetHeight - window.innerHeight);
 
-    const tick = () => {
+    // Catches up with the scroll position at the same speed on slow and fast screens
+    const tick = now => {
       const goal = target();
       const gap = goal - current;
-      current = current < 0 || Math.abs(gap) < 0.0002 ? goal : current + gap * 0.14;
+      const share = 1 - Math.pow(0.86, Math.max(0, (now - last) / 16.7));
+      last = now;
+      current = current < 0 || Math.abs(gap) < 0.0002 ? goal : current + gap * share;
       paint(current);
       frame = current === goal ? 0 : requestAnimationFrame(tick);
     };
 
     const wake = () => {
-      if (!still.matches && !frame) frame = requestAnimationFrame(tick);
+      if (still.matches || frame) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
     };
 
     const setup = () => {
