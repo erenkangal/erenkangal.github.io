@@ -135,6 +135,10 @@ const app = Vue.createApp({
             {
               label: "Complete Project Testing with Java",
               url: "https://github.com/erenkangal/integrationTesting"
+            },
+            {
+              label: "Portfolio Tests w/Playwright",
+              url: "https://github.com/erenkangal/erenkangal.github.io/actions/workflows/tests.yml"
             }
           ]
         },
