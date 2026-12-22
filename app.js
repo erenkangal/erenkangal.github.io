@@ -26,48 +26,42 @@ const app = Vue.createApp({
 
       // ABOUT ME
       aboutMe: {
-        headline: "Playwright is my main tool.",
-        current: "At Innova Bilişim, my latest project runs on Playwright and TypeScript. I write end-to-end web tests and API tests, structure them with the Page Object Model, run them in CI and report the results.",
-        toolbox: "Around that I use Selenium, Java, SOAP UI, Groovy, Jenkins and SQL for web, mobile and API testing. I joined Innova in November 2024.",
-        background: "Before that, I worked on backend development at Türk Telekom as a long-term intern, where I gained hands-on experience with Java and SQL. I graduated in Computer Engineering from TED University in 2024.",
-        focus: ["Playwright", "TypeScript", "Test Automation", "API Testing", "CI/CD", "Java", "SQL"]
+        role: "Software Development Engineer in Test at Innova Bilişim",
+        intro: "I'm Eren, a Computer Engineering graduate from TED University in 2024. I build reliable software by combining development experience with a practical approach to testing.",
+        current: "At Innova Bilişim, I have worked on web, mobile, and API testing since November 2024. In my latest project I write end-to-end and API tests with Playwright and TypeScript. I also use Selenium, Java, SOAP UI, Groovy, Jenkins, and SQL.",
+        background: "Before that, I worked on backend development at Türk Telekom as a Long-Term Intern, where I gained hands-on experience with Java and SQL.",
+        focus: ["Playwright", "Test Automation", "API Testing", "TypeScript", "Java", "CI/CD", "SQL"]
       },
 
-      // EXPERIENCE (months as "YYYY-MM"; no end means it is still running)
+      // EXPERIENCE
       experience: [
         {
+          dates: "Nov 2024 – now",
           role: "Software Development Engineer in Test",
           place: "Innova Bilişim",
-          start: "2024-11",
-          end: null,
-          text: "Web, mobile and API testing. Playwright with TypeScript on my latest project, along with Selenium, Java, SOAP UI, Groovy, Jenkins and Oracle SQL."
+          text: "Web, mobile and API testing with Playwright, TypeScript, Selenium, Java, SOAP UI, Groovy, Jenkins and Oracle SQL."
         },
         {
+          dates: "Sep 2023 – Jun 2024",
           role: "Junior Back-End Developer",
           place: "Türk Telekom, long-term internship",
-          start: "2023-09",
-          end: "2024-06",
           text: "Backend development with Java and SQL, tracked in Jira."
         },
         {
+          dates: "Jul 2023 – Aug 2023",
           role: "IT Intern",
-          place: "Türk Telekom",
-          start: "2023-07",
-          end: "2023-08"
+          place: "Türk Telekom"
         },
         {
+          dates: "Jan 2023 – Feb 2023",
           role: "Web Developer Intern",
           place: "Lenora Bilişim",
-          start: "2023-01",
-          end: "2023-02",
           text: "HTML, CSS and basic Vue.js. Built a personal portfolio website."
         },
         {
+          dates: "Oct 2020 – Jun 2024",
           role: "Computer Engineering",
           place: "TED University",
-          start: "2020-10",
-          end: "2024-06",
-          education: true,
           text: "Senior project: TripWitch, a route optimization app built with Flutter and Firebase."
         }
       ],
@@ -253,38 +247,6 @@ const app = Vue.createApp({
         ...category,
         items: category.items.filter(item => item !== this.mainSkill)
       }));
-    },
-
-    // Places every job on one shared time axis, in percent
-    timeline() {
-      const toMonths = value => {
-        const [year, month] = value.split("-").map(Number);
-        return year * 12 + month - 1;
-      };
-      const format = value => new Date(value + "-01T00:00:00Z")
-          .toLocaleDateString("en", { month: "short", year: "numeric", timeZone: "UTC" });
-      const today = new Date();
-      const now = today.getFullYear() * 12 + today.getMonth() + 1;
-      const first = Math.min(...this.experience.map(job => toMonths(job.start)));
-      const percent = months => (months / (now - first)) * 100;
-
-      const rows = this.experience.map(job => {
-        const start = toMonths(job.start);
-        const end = job.end ? toMonths(job.end) + 1 : now;
-        return {
-          ...job,
-          dates: format(job.start) + " – " + (job.end ? format(job.end) : "now"),
-          left: percent(start - first),
-          width: percent(end - start)
-        };
-      });
-
-      const years = [];
-      for (let year = Math.ceil(first / 12); year * 12 < now; year++) {
-        years.push({ label: String(year), left: percent(year * 12 - first) });
-      }
-
-      return { rows, years };
     },
 
     hasActiveFilters() {

@@ -154,9 +154,10 @@
         <img src="images/eren-kangal.webp" alt="Portrait of Eren Kangal" width="531" height="709" loading="lazy" />
       </div>
       <div class="about-content reveal">
-        <h2>{{ aboutMe.headline }}</h2>
-        <p class="about-intro">{{ aboutMe.current }}</p>
-        <p>{{ aboutMe.toolbox }}</p>
+        <h2>About Me</h2>
+        <p class="about-role">{{ aboutMe.role }}</p>
+        <p>{{ aboutMe.intro }}</p>
+        <p>{{ aboutMe.current }}</p>
         <p>{{ aboutMe.background }}</p>
         <ul class="about-focus" aria-label="Areas of focus">
           <li v-for="item in aboutMe.focus" :key="item">{{ item }}</li>
@@ -179,25 +180,16 @@
 
     <section class="section experience" id="experience" v-cloak>
       <h2 class="reveal">Experience</h2>
-      <div class="timeline reveal">
-        <div class="timeline-axis" aria-hidden="true">
-          <span v-for="year in timeline.years" :key="year.label" :style="{ left: year.left + '%' }">{{ year.label }}</span>
-        </div>
-        <ol>
-          <li v-for="job in timeline.rows" :key="job.role + job.dates" :class="{ 'is-running': !job.end, 'is-education': job.education }">
-            <div class="timeline-text">
-              <h3>{{ job.role }}</h3>
-              <p class="timeline-place">{{ job.place }}</p>
-              <p class="timeline-dates">{{ job.dates }}</p>
-              <p v-if="job.text" class="timeline-note">{{ job.text }}</p>
-            </div>
-            <div class="timeline-track" aria-hidden="true">
-              <i v-for="year in timeline.years" :key="year.label" :style="{ left: year.left + '%' }"></i>
-              <b :style="{ left: job.left + '%', width: job.width + '%', '--from': job.left / 100, '--span': job.width / 100 }"></b>
-            </div>
-          </li>
-        </ol>
-      </div>
+      <ol class="jobs reveal">
+        <li v-for="job in experience" :key="job.role">
+          <p class="job-dates">{{ job.dates }}</p>
+          <div>
+            <h3>{{ job.role }}</h3>
+            <p class="job-place">{{ job.place }}</p>
+            <p v-if="job.text" class="job-text">{{ job.text }}</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section class="section skills" id="skills" v-cloak>

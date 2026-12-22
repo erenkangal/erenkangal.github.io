@@ -296,56 +296,22 @@ img, svg { display: block; }
 }
 .dark-mode .about-photo img { box-shadow: 0 14px 0 var(--raised); }
 .about-content p { max-width: 38em; margin-top: 18px; color: var(--dim); }
-.about-content .about-intro { margin-top: 28px; font-size: 21px; line-height: 1.5; color: var(--ink); }
+.about-content .about-role { margin: 10px 0 26px; font-size: 20px; font-weight: 600; line-height: 1.35; color: var(--ink); }
 .about-focus { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 28px; font-weight: 600; }
-.about-focus li:first-child { color: var(--ink); box-shadow: inset 0 -2px var(--signal); }
 .cv-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 
 @media (max-width: 760px) {
     .about { grid-template-columns: 1fr; }
     .about-photo { width: min(240px, 64vw); }
-    .about-content .about-intro { font-size: 19px; }
 }
 
-/* ---------- Experience: one shared time axis ---------- */
-.timeline { --track: 54%; position: relative; margin-top: clamp(40px, 6vw, 72px); }
-.timeline-axis { position: relative; width: var(--track); height: 26px; margin-left: auto; font-size: 14px; color: var(--dim); font-variant-numeric: tabular-nums; }
-.timeline-axis span { position: absolute; transform: translateX(-50%); }
-.timeline li { display: grid; grid-template-columns: minmax(0, 1fr) var(--track); border-top: 1px solid var(--line); }
-.timeline-text { padding: 26px 32px 28px 0; }
-.timeline-place { margin-top: 4px; font-weight: 600; }
-.timeline-dates { color: var(--dim); font-variant-numeric: tabular-nums; }
-.timeline-note { margin-top: 10px; color: var(--dim); font-size: 16px; }
-.timeline-track { position: relative; min-height: 64px; }
-.timeline-track i { position: absolute; inset-block: 0; width: 1px; background: var(--line); }
-.timeline-track b {
-    position: absolute;
-    top: 50%;
-    height: 18px;
-    margin-top: -9px;
-    border-radius: 9px;
-    background: var(--ink);
-    transform-origin: left;
-}
-.is-education .timeline-track b { background: var(--draw); }
-.is-running .timeline-track b { background: var(--signal); }
-.is-running .timeline-track b::after {
-    content: "";
-    position: absolute;
-    right: 5px;
-    top: 5px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--bg);
-}
-@media (max-width: 760px) {
-    .timeline { --track: 100%; }
-    .timeline li { grid-template-columns: 1fr; }
-    .timeline-text { padding: 24px 0 0; }
-    .timeline-track { min-height: 58px; }
-    .timeline-axis { font-size: 13px; }
-}
+/* ---------- Experience ---------- */
+.jobs { margin-top: clamp(28px, 4vw, 44px); }
+.jobs li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 4px clamp(24px, 4vw, 56px); padding: 26px 0; border-top: 1px solid var(--line); }
+.job-dates { padding-top: 2px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.job-place { margin-top: 3px; font-weight: 600; }
+.job-text { max-width: 40em; margin-top: 8px; color: var(--dim); }
+@media (max-width: 760px) { .jobs li { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Skills ---------- */
 .skills-lead { position: relative; margin-left: -.045em; font-size: min(18.6vw, 242px); font-weight: 700; line-height: 1.16; letter-spacing: -.055em; }
@@ -498,18 +464,9 @@ img, svg { display: block; }
     .has-motion .reveal { opacity: 0; transform: translateY(36px); }
     .has-motion .reveal.is-visible { opacity: 1; transform: none; transition: opacity .7s, transform .9s var(--settle); }
 
-    /* Jobs are drawn in the order they happened; the current one keeps running */
-    .has-motion .timeline-track b { transform: scaleX(0); }
-    .has-motion .is-visible .timeline-track b {
-        transform: none;
-        transition: transform calc(var(--span) * 1.8s + .15s) cubic-bezier(.4, 0, .4, 1) calc(var(--from) * 1.8s + .3s);
-    }
-    .is-running .timeline-track b::after { animation: running 1.6s ease-in-out infinite; }
-
     .has-motion .report-body svg { stroke-dashoffset: 24; }
     .has-motion .report.is-visible svg { stroke-dashoffset: 0; transition: stroke-dashoffset .4s ease calc(var(--n) * .16s + .4s); }
 }
-@keyframes running { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
