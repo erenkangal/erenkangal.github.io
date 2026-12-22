@@ -24,6 +24,7 @@
     --raised: #FAFBFB;      /* top face of a slab, inputs */
     --side-a: #A9B0B7;      /* slab sides, dark and light */
     --side-b: #D5D9DD;
+    --tile-side: #BEC5CB;   /* edge of a logo tile */
     --draw: #B4BBC2;        /* drawings on the slabs */
     --signal: #F0480E;      /* accent: current page, focus */
     --pass: #19752E;        /* message sent */
@@ -49,6 +50,7 @@
     --raised: #24282D;
     --side-a: #101214;
     --side-b: #191C20;
+    --tile-side: #7E868E;
     --draw: #59616A;
     --signal: #FF6A2B;
     --pass: #4CC764;
@@ -351,16 +353,23 @@ img, svg { display: block; }
     padding: 40px 0;
     border-top: 1px solid var(--line);
 }
-.projectImage { position: relative; aspect-ratio: 520 / 400; }
-.projectImage svg {
-    position: absolute;
-    inset: 16% 0 auto;
-    width: 100%;
-    overflow: visible;
-    transform: translateY(calc(var(--k) * 13px));
-    transition: transform .6s var(--settle);
+/* The main tool on a wide tile, the others in a row below it. The tiles stay light in both themes, as the logos expect. */
+.projectLogos { display: flex; flex-wrap: wrap; gap: 12px 8px; height: 184px; padding-bottom: 5px; }
+.projectLogos span {
+    display: grid;
+    flex: 1 1 0;
+    place-items: center;
+    height: 48px;
+    border-radius: 13px;
+    background: #FAFBFB;
+    box-shadow: 0 5px 0 var(--tile-side);
+    transition: transform .4s var(--settle), box-shadow .4s var(--settle);
 }
-.projectCard:hover .projectImage svg, .projectCard:focus-within .projectImage svg { transform: translateY(calc((var(--k) - .7) * 30px)); }
+.projectLogos span:first-child { flex-basis: 100%; height: calc(100% - 60px); border-radius: 22px; }
+.projectLogos span:only-child { height: 100%; }
+.projectLogos img { width: 28px; height: 28px; object-fit: contain; }
+.projectLogos span:first-child img { width: 84px; height: 84px; }
+.projectCard:hover .projectLogos span { transform: translateY(-3px); box-shadow: 0 8px 0 var(--tile-side); }
 .projectContent h3 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -.03em; line-height: 1.1; }
 .projectContent p { max-width: 34em; margin-top: 12px; color: var(--dim); }
 .projectTech { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 14px; font-size: 15px; font-weight: 600; }
@@ -375,13 +384,13 @@ img, svg { display: block; }
 .project-leave-active { position: absolute; width: 100%; }
 
 @media (max-width: 960px) {
-    .projectCard { grid-template-columns: 150px minmax(0, 1fr); }
+    .projectCard { grid-template-columns: 190px minmax(0, 1fr); }
     .projectLinks { grid-column: 2; }
 }
 @media (max-width: 600px) {
     .projectFilters, .projectFilters .field { width: 100%; }
     .projectCard { grid-template-columns: 1fr; gap: 20px; padding: 32px 0; }
-    .projectImage { width: 150px; }
+    .projectLogos { width: 210px; }
     .projectLinks { grid-column: 1; }
 }
 

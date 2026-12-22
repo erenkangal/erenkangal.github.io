@@ -124,7 +124,13 @@ const app = Vue.createApp({
             "JUnit",
             "TestNG"
           ],
-          art: "ui",
+          logos: [
+            "images/logos/playwright.svg",
+            "images/logos/codeceptjs.svg",
+            "images/logos/selenium.svg",
+            "images/logos/java.svg",
+            "images/logos/junit.svg"
+          ],
           links: [
             {
               label: "Booking Test w/CodeceptJS",
@@ -156,7 +162,7 @@ const app = Vue.createApp({
             "Algorithms",
             "Image Processing"
           ],
-          art: "network",
+          logos: ["images/logos/python.svg"],
           links: [
             {
               label: "TCP Socket",
@@ -182,7 +188,12 @@ const app = Vue.createApp({
           description:
               "A responsive personal portfolio website built with Vue.js, featuring dark mode, smooth animations, and bilingual CV downloads.",
           technologies: ["Vue.js", "HTML", "CSS", "JavaScript"],
-          art: "api",
+          logos: [
+            "images/logos/vue.svg",
+            "images/logos/html.svg",
+            "images/logos/css.svg",
+            "images/logos/javascript.svg"
+          ],
           links: [
             {
               label: "View Code",
