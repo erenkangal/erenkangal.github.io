@@ -151,15 +151,13 @@
 
     <section class="section about" id="aboutMe" v-cloak>
       <div class="about-photo">
-        <svg viewBox="-250 -250 500 560" aria-hidden="true">
-          <linearGradient id="photo-side" gradientUnits="userSpaceOnUse">
-            <stop class="side-a" offset=".45"></stop><stop class="side-b" offset=".55"></stop>
-          </linearGradient>
-          <g v-for="layer in 3" :key="layer">
-            <path class="photo-edge"></path><path class="a-top"></path>
-          </g>
-        </svg>
-        <img src="images/eren-kangal.webp" alt="Portrait of Eren Kangal" width="531" height="709" />
+        <div class="photo-stack">
+          <span class="photo-sheet" style="--k: 2"></span>
+          <span class="photo-sheet" style="--k: 1"></span>
+          <div class="photo-frame">
+            <img src="images/eren-kangal.webp" alt="Portrait of Eren Kangal" width="531" height="709" />
+          </div>
+        </div>
       </div>
       <div class="about-content">
         <h2>About Me</h2>

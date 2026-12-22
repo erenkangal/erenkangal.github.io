@@ -9,7 +9,7 @@ export class PortfolioPage {
   readonly menu: Locator;
   readonly themeButton: Locator;
   readonly cvLinks: Locator;
-  readonly portrait: Locator;
+  readonly photoFrame: Locator;
   readonly storyWords: Locator;
 
   readonly search: Locator;
@@ -29,7 +29,7 @@ export class PortfolioPage {
     this.menu = page.getByRole('navigation', { name: 'Main' });
     this.themeButton = page.getByRole('button', { name: 'Dark theme' });
     this.cvLinks = page.getByRole('group', { name: 'Download my CV' }).getByRole('link');
-    this.portrait = page.getByRole('img', { name: 'Portrait of Eren Kangal' });
+    this.photoFrame = page.locator('.photo-frame');
     this.storyWords = page.locator('.about-story span');
 
     this.search = page.getByRole('searchbox', { name: 'Search' });
