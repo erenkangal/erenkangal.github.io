@@ -63,7 +63,7 @@ const app = Vue.createApp({
           text: "HTML, CSS and basic Vue.js. Built a personal portfolio website."
         },
         {
-          role: "BSc Computer Engineering",
+          role: "Computer Engineering",
           place: "TED University",
           start: "2020-10",
           end: "2024-06",
