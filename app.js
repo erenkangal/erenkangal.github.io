@@ -368,9 +368,7 @@ const app = Vue.createApp({
     },
 
     handleScroll() {
-      // Appears once the opening scene is behind the visitor
-      const scene = document.getElementById("home");
-      this.showButton = window.scrollY > scene.offsetHeight - window.innerHeight / 2;
+      this.showButton = window.scrollY > window.innerHeight / 2;
     },
     
     // PROJECT INTERACTIONS
