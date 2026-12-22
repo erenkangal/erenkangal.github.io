@@ -2,6 +2,7 @@ const app = Vue.createApp({
   data() {
     return {
       menuOpen: false,
+      activeSection: "home",
       cvDownloads: [
         {
           language: "tr",
@@ -17,6 +18,7 @@ const app = Vue.createApp({
       navItems: [
         { text: "Home", href: "#home" },
         { text: "About Me", href: "#aboutMe" },
+        { text: "Experience", href: "#experience" },
         { text: "Skills", href: "#skills" },
         { text: "Projects", href: "#projects" },
         { text: "Contact", href: "#contact" }
@@ -24,20 +26,59 @@ const app = Vue.createApp({
 
       // ABOUT ME
       aboutMe: {
-        intro: "I'm Eren, a Computer Engineering graduate from TED University in 2024. I build reliable software by combining development experience with a practical approach to testing.",
-        current: "At Innova Bilişim, I work on web, mobile, and API testing and develop test automation with Java and Selenium. I also use SOAP UI, Java, Groovy, Jenkins, and SQL since November 2024.",
-        background: "Before that, I worked on backend development at Türk Telekom as a Long-Term Intern, where I gained hands-on experience with Java and SQL.",
-        focus: ["Test Automation", "Java", "API Testing", "CI/CD", "SQL"]      },
+        role: "Software Development Engineer in Test at Innova Bilişim",
+        story: [
+          "I'm Eren, a Computer Engineering graduate from TED University in 2024. I build reliable software by combining development experience with a practical approach to testing.",
+          "At Innova Bilişim, I have worked on web, mobile, and API testing since November 2024. In my latest project I write end-to-end and API tests with Playwright and TypeScript. I also use Selenium, Java, SOAP UI, Groovy, Jenkins, and SQL.",
+          "Before that, I worked on backend development at Türk Telekom as a Long-Term Intern, where I gained hands-on experience with Java and SQL."
+        ],
+        focus: ["Playwright", "Test Automation", "API Testing", "TypeScript", "Java", "CI/CD", "SQL"]
+      },
+
+      // EXPERIENCE
+      experience: [
+        {
+          dates: "Nov 2024 – now",
+          role: "Software Development Engineer in Test",
+          place: "Innova Bilişim",
+          text: "Web, mobile and API testing with Playwright, TypeScript, Selenium, Java, SOAP UI, Groovy, Jenkins and Oracle SQL."
+        },
+        {
+          dates: "Sep 2023 – Jun 2024",
+          role: "Junior Back-End Developer",
+          place: "Türk Telekom, long-term internship",
+          text: "Backend development with Java and SQL, tracked in Jira."
+        },
+        {
+          dates: "Jul 2023 – Aug 2023",
+          role: "IT Intern",
+          place: "Türk Telekom"
+        },
+        {
+          dates: "Jan 2023 – Feb 2023",
+          role: "Web Developer Intern",
+          place: "Lenora Bilişim",
+          text: "HTML, CSS and basic Vue.js. Built a personal portfolio website."
+        },
+        {
+          dates: "Oct 2020 – Jun 2024",
+          role: "Computer Engineering",
+          place: "TED University",
+          text: "Senior project: TripWitch, a route optimization app built with Flutter and Firebase."
+        }
+      ],
 
       // SKILLS
       skills: [
         {
-          title: "Front-End",
+          title: "Testing",
           items: [
-            { name: "HTML", level: "Intermediate" },
-            { name: "CSS", level: "Intermediate" },
-            { name: "JavaScript", level: "Beginner" },
-            { name: "Vue.js", level: "Beginner" }
+            { name: "Playwright", level: "Advanced", highlight: true },
+            { name: "Selenium", level: "Intermediate" },
+            { name: "SOAP UI", level: "Intermediate" },
+            { name: "JUnit", level: "Intermediate" },
+            { name: "TestNG", level: "Intermediate" },
+            { name: "CodeceptJS", level: "Beginner" }
           ]
         },
         {
@@ -50,14 +91,12 @@ const app = Vue.createApp({
           ]
         },
         {
-          title: "Testing",
+          title: "Front-End",
           items: [
-            { name: "JUnit", level: "Intermediate" },
-            { name: "TestNG", level: "Intermediate" },
-            { name: "Selenium", level: "Intermediate" },
-            { name: "SOAP UI", level: "Intermediate" },
-            { name: "Playwright", level: "Beginner" },
-            { name: "CodeceptJS", level: "Beginner" }
+            { name: "HTML", level: "Intermediate" },
+            { name: "CSS", level: "Intermediate" },
+            { name: "JavaScript", level: "Beginner" },
+            { name: "Vue.js", level: "Beginner" }
           ]
         },
         {
@@ -73,22 +112,41 @@ const app = Vue.createApp({
       // PROJECTS
       projects: [
         {
-          id: 1,
-          title: "Portfolio Website",
+          id: 4,
+          title: "Test Automation Projects",
           description:
-              "A responsive personal portfolio website built with Vue.js, featuring dark mode, smooth animations, and bilingual CV downloads.",
-          technologies: ["Vue.js", "HTML", "CSS", "JavaScript"],
-          image: "images/webLogo.gif",
+              "Test automation projects with Playwright, CodeceptJS, Selenium, JUnit, and TestNG.",
+          technologies: [
+            "Playwright",
+            "CodeceptJS",
+            "Selenium",
+            "Java",
+            "JUnit",
+            "TestNG"
+          ],
+          logos: [
+            "images/logos/playwright.svg",
+            "images/logos/codeceptjs.svg",
+            "images/logos/selenium.svg",
+            "images/logos/java.svg",
+            "images/logos/junit.svg"
+          ],
           links: [
             {
-              label: "View Code",
-              url: "https://github.com/erenkangal/erenkangal.github.io",
-              icon: "images/github.png"
+              label: "Booking Test w/CodeceptJS",
+              url: "https://github.com/erenkangal/BookingTestWithCodeceptJS"
             },
             {
-              label: "Live Demo",
-              url: "https://erenkangal.github.io",
-              icon: "images/webLogo.gif"
+              label: "Booking Test w/Selenium",
+              url: "https://github.com/erenkangal/BookingTestWithSelenium"
+            },
+            {
+              label: "Complete Project Testing with Java",
+              url: "https://github.com/erenkangal/integrationTesting"
+            },
+            {
+              label: "Portfolio Tests w/Playwright",
+              url: "https://github.com/erenkangal/erenkangal.github.io/actions/workflows/tests.yml"
             }
           ]
         },
@@ -104,59 +162,46 @@ const app = Vue.createApp({
             "Algorithms",
             "Image Processing"
           ],
-          image: "images/logo.png",
+          logos: ["images/logos/python.svg"],
           links: [
             {
               label: "TCP Socket",
-              url: "https://github.com/erenkangal/TCPsocketProgrammnig",
-              icon: "images/github.png"
+              url: "https://github.com/erenkangal/TCPsocketProgrammnig"
             },
             {
               label: "UDP Socket",
-              url: "https://github.com/erenkangal/UDPsocketProgramming",
-              icon: "images/github.png"
+              url: "https://github.com/erenkangal/UDPsocketProgramming"
             },
             {
               label: "Erosion",
-              url: "https://github.com/erenkangal/erosion",
-              icon: "images/github.png"
+              url: "https://github.com/erenkangal/erosion"
             },
             {
               label: "PSNR Matlab",
-              url: "https://github.com/erenkangal/psnrMatlab",
-              icon: "images/github.png"
+              url: "https://github.com/erenkangal/psnrMatlab"
             }
           ]
         },
         {
-          id: 4,
-          title: "Test Automation Projects",
+          id: 1,
+          title: "Portfolio Website",
           description:
-              "Test automation projects with JUnit, TestNG, Selenium, Playwright, and CodeceptJS.",
-          technologies: [
-            "Java",
-            "JUnit",
-            "TestNG",
-            "Selenium",
-            "Playwright",
-            "CodeceptJS"
+              "A responsive personal portfolio website built with Vue.js, featuring dark mode, smooth animations, and bilingual CV downloads.",
+          technologies: ["Vue.js", "HTML", "CSS", "JavaScript"],
+          logos: [
+            "images/logos/vue.svg",
+            "images/logos/html.svg",
+            "images/logos/css.svg",
+            "images/logos/javascript.svg"
           ],
-          image: "images/logo.png",
           links: [
             {
-              label: "Booking Test w/Selenium",
-              url: "https://github.com/erenkangal/BookingTestWithSelenium",
-              icon: "images/github.png"
+              label: "View Code",
+              url: "https://github.com/erenkangal/erenkangal.github.io"
             },
             {
-              label: "Booking Test w/CodeceptJS",
-              url: "https://github.com/erenkangal/BookingTestWithCodeceptJS",
-              icon: "images/github.png"
-            },
-            {
-              label: "Complete Project Testing with Java",
-              url: "https://github.com/erenkangal/integrationTesting",
-              icon: "images/github.png"
+              label: "Live Demo",
+              url: "https://erenkangal.github.io"
             }
           ]
         }
@@ -183,7 +228,7 @@ const app = Vue.createApp({
       },
 
       // THEME
-      isDarkMode: false,
+      isDarkMode: document.documentElement.classList.contains("dark-mode"),
 
       //go-top button
       showButton: false,
@@ -197,6 +242,10 @@ const app = Vue.createApp({
   },
 
   computed: {
+    hasActiveFilters() {
+      return this.projectFilters.search !== "" || this.projectFilters.technology !== "all";
+    },
+
     filteredProjects() {
       return this.projects.filter(project => {
         const matchesSearch = project.title.toLowerCase().includes(this.projectFilters.search.toLowerCase()) ||
@@ -252,33 +301,32 @@ const app = Vue.createApp({
 
       } catch (error) {
         this.formStatus.error =
-            error.message || "Could not connect. Please try again.";
+            error instanceof TypeError
+                ? "Could not connect. Please try again."
+                : error.message;
       } finally {
         this.formStatus.loading = false;
       }
     },
 
+    // Escape closes the mobile menu and hands the focus back to its button
+    closeMenu() {
+      if (!this.menuOpen) return;
+      this.menuOpen = false;
+      this.$refs.menuToggle.focus();
+    },
+
     toggleDarkMode() {
       this.isDarkMode = !this.isDarkMode;
-      document.body.classList.toggle("dark-mode", this.isDarkMode);
+      document.documentElement.classList.toggle("dark-mode", this.isDarkMode);
+      document.querySelector('meta[name="theme-color"]').content = this.isDarkMode ? "#0D0F11" : "#E8EAEC";
     },
 
     handleScroll() {
-      this.showButton = window.scrollY > 100;
+      this.showButton = window.scrollY > window.innerHeight / 2;
     },
     
     // PROJECT INTERACTIONS
-    filterProjects() {
-      // Trigger re-render of filtered projects
-      this.$nextTick(() => {
-        const projectCards = document.querySelectorAll('.projectCard');
-        projectCards.forEach((card, index) => {
-          card.style.animationDelay = `${index * 0.1}s`;
-          card.classList.add('animate-in');
-        });
-      });
-    },
-    
     clearFilters() {
       this.projectFilters.search = "";
       this.projectFilters.technology = "all";
@@ -286,33 +334,28 @@ const app = Vue.createApp({
   },
 
   mounted() {
-    const savedTheme = localStorage.getItem("darkMode");
-    if (savedTheme === "true") {
-      this.isDarkMode = true;
-      document.body.classList.add("dark-mode");
-    }
+    // Highlights the current section in the navigation
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) this.activeSection = entry.target.id;
       });
     }, {
-      threshold: 0.1
+      rootMargin: "-45% 0px -50% 0px"
     });
+    document.querySelectorAll("main > section").forEach(section => observer.observe(section));
 
-    const elements = document.querySelectorAll(".animate-on-scroll");
-    elements.forEach(el => observer.observe(el));
+    window.addEventListener("scroll", this.handleScroll, { passive: true });
+    this.handleScroll();
 
-    window.addEventListener("scroll",this.handleScroll);
+    startMotion();
   },
 
   watch: {
     isDarkMode(newVal) {
-      localStorage.setItem("darkMode", newVal);
+      // Storage can be blocked by the browser; the theme still switches
+      try { localStorage.setItem("darkMode", newVal); } catch (e) {}
     }
   }
 });
 
-app.mount("#app");
+app.mount("#app");

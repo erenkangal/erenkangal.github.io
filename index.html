@@ -3,248 +3,309 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Eren Kangal - Software Test Engineer & Backend Developer</title>
-  
+  <title>Eren Kangal – Software Development Engineer in Test</title>
+
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Eren Kangal - Computer Engineering graduate from TED University, experienced Backend Developer at Türk Telekom, and current Software Test Engineer at Innova Bilişim. Specialized in Java, SQL, testing frameworks, and web development." />
-  <meta name="keywords" content="Eren Kangal, Software Engineer, Test Engineer, Backend Developer, Java, SQL, Selenium, Vue.js, Turkey" />
+  <meta name="description" content="Hello there, I'm Eren: your friendly Neighborhood Programmer, based in Turkey. Software Development Engineer in Test at Innova Bilişim, working on web, mobile and API testing." />
+  <meta name="keywords" content="Eren Kangal, SDET, Software Development Engineer in Test, Programmer, Test Automation, API Testing, Playwright, Selenium, TypeScript, Java, SQL, Turkey" />
   <meta name="author" content="Eren Kangal" />
-  
+  <link rel="canonical" href="https://erenkangal.github.io/" />
+
   <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="Eren Kangal - Software Test Engineer & Backend Developer" />
-  <meta property="og:description" content="Experienced software engineer with expertise in backend development, testing, and web technologies. Based in Turkey." />
+  <meta property="og:title" content="Eren Kangal – Software Development Engineer in Test" />
+  <meta property="og:description" content="Your friendly Neighborhood Programmer, based in Turkey." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://erenkangal.github.io" />
-  <meta property="og:image" content="https://erenkangal.github.io/images/ImageOfMe.jpg" />
-  
+  <meta property="og:image" content="https://erenkangal.github.io/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Eren Kangal - Software Test Engineer & Backend Developer" />
-  <meta name="twitter:description" content="Experienced software engineer with expertise in backend development, testing, and web technologies." />
-  <meta name="twitter:image" content="https://erenkangal.github.io/images/ImageOfMe.jpg" />
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="images/logo.png" />
+  <meta name="twitter:title" content="Eren Kangal – Software Development Engineer in Test" />
+  <meta name="twitter:description" content="Your friendly Neighborhood Programmer, based in Turkey." />
+  <meta name="twitter:image" content="https://erenkangal.github.io/images/og-image.png" />
+
+  <meta name="theme-color" content="#E8EAEC" />
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="alternate icon" type="image/png" href="images/logo2.png" />
+
+  <!-- Set the theme before the first paint so the page never flashes -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("darkMode"); } catch (e) {}
+      var dark = saved === null ? matchMedia("(prefers-color-scheme: dark)").matches : saved === "true";
+      if (dark) {
+        document.documentElement.classList.add("dark-mode");
+        document.querySelector('meta[name="theme-color"]').content = "#0D0F11";
+      }
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
-  <script src="https://unpkg.com/vue@3" defer></script>
+  <script src="assets/lib/vue.global.prod.js" defer></script>
+  <script src="motion.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div id="app">
+  <!-- Shared shapes for the layered object: one slab, five faces -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="slab-side" gradientUnits="userSpaceOnUse" x1="-250" y1="0" x2="250" y2="0">
+        <stop class="side-a" offset="0"></stop><stop class="side-a" offset=".44"></stop><stop class="side-b" offset=".56"></stop><stop class="side-b" offset="1"></stop>
+      </linearGradient>
+    <g id="slab">
+      <path fill="url(#slab-side)" d="M29.4 -89.2L230.4 11.3C246.6 19.4 246.6 32.6 230.4 40.7L29.4 141.2C13.2 149.3 -13.2 149.3 -29.4 141.2L-230.4 40.7C-246.6 32.6 -246.6 19.4 -230.4 11.3L-29.4 -89.2C-13.2 -97.3 13.2 -97.3 29.4 -89.2ZM-242.6 0H242.6V26H-242.6Z"></path>
+      <path class="a-top" d="M29.4 -115.2L230.4 -14.7C246.6 -6.6 246.6 6.6 230.4 14.7L29.4 115.2C13.2 123.3 -13.2 123.3 -29.4 115.2L-230.4 14.7C-246.6 6.6 -246.6 -6.6 -230.4 -14.7L-29.4 -115.2C-13.2 -123.3 13.2 -123.3 29.4 -115.2Z"></path>
+    </g>
+    <g id="art-ui">
+      <path class="a-line" d="M-32.9 -113.4L226.9 16.5"></path>
+      <path class="a-mid" d="M11.3 -112.1L12.1 -111.7C14.5 -110.5 14.5 -108.6 12.1 -107.4L11.3 -107.0C8.9 -105.8 5.0 -105.8 2.6 -107.0L1.7 -107.4C-0.7 -108.6 -0.7 -110.5 1.7 -111.7L2.6 -112.1C5.0 -113.3 8.9 -113.3 11.3 -112.1ZM28.6 -103.5L29.4 -103.1C31.8 -101.9 31.8 -99.9 29.4 -98.7L28.6 -98.3C26.2 -97.1 22.3 -97.1 19.9 -98.3L19.1 -98.7C16.7 -99.9 16.7 -101.9 19.1 -103.1L19.9 -103.5C22.3 -104.7 26.2 -104.7 28.6 -103.5ZM45.9 -94.8L46.8 -94.4C49.2 -93.2 49.2 -91.3 46.8 -90.1L45.9 -89.6C43.5 -88.4 39.6 -88.4 37.2 -89.6L36.4 -90.1C34.0 -91.3 34.0 -93.2 36.4 -94.4L37.2 -94.8C39.6 -96.0 43.5 -96.0 45.9 -94.8ZM-28.6 -87.0L66.7 -39.4C69.1 -38.2 69.1 -36.3 66.7 -35.1L58.0 -30.7C55.6 -29.5 51.8 -29.5 49.4 -30.7L-45.9 -78.4C-48.3 -79.6 -48.3 -81.5 -45.9 -82.7L-37.2 -87.0C-34.8 -88.2 -31.0 -88.2 -28.6 -87.0Z"></path>
+      <path class="a-soft" d="M90.9 -74.0L182.7 -28.1C186.1 -26.5 186.1 -23.8 182.7 -22.1L182.7 -22.1C179.4 -20.4 174.0 -20.4 170.6 -22.1L78.8 -68.0C75.5 -69.7 75.5 -72.4 78.8 -74.0L78.8 -74.0C82.2 -75.7 87.6 -75.7 90.9 -74.0ZM-58.9 -72.7L98.7 6.1C100.6 7.0 100.6 8.6 98.7 9.5L97.9 10.0C95.9 10.9 92.8 10.9 90.9 10.0L-66.7 -68.8C-68.6 -69.8 -68.6 -71.4 -66.7 -72.3L-65.8 -72.7C-63.9 -73.7 -60.8 -73.7 -58.9 -72.7ZM-76.2 -64.1L55.4 1.7C57.3 2.7 57.3 4.2 55.4 5.2L54.6 5.6C52.6 6.6 49.5 6.6 47.6 5.6L-84.0 -60.2C-85.9 -61.1 -85.9 -62.7 -84.0 -63.7L-83.1 -64.1C-81.2 -65.0 -78.1 -65.0 -76.2 -64.1ZM-150.7 -21.7L-102.2 2.6C-97.4 5.0 -97.4 8.9 -102.2 11.3L-140.3 30.3C-145.1 32.7 -152.8 32.7 -157.6 30.3L-206.1 6.1C-210.9 3.7 -210.9 -0.2 -206.1 -2.6L-168.0 -21.7C-163.2 -24.0 -155.5 -24.0 -150.7 -21.7ZM-74.5 16.5L-26.0 40.7C-21.2 43.1 -21.2 47.0 -26.0 49.4L-64.1 68.4C-68.9 70.8 -76.6 70.8 -81.4 68.4L-129.9 44.2C-134.7 41.8 -134.7 37.9 -129.9 35.5L-91.8 16.5C-87.0 14.1 -79.3 14.1 -74.5 16.5ZM1.7 54.6L50.2 78.8C55.0 81.2 55.0 85.1 50.2 87.5L12.1 106.5C7.3 108.9 -0.4 108.9 -5.2 106.5L-53.7 82.3C-58.5 79.9 -58.5 76.0 -53.7 73.6L-15.6 54.6C-10.8 52.2 -3.1 52.2 1.7 54.6Z"></path>
+      <path class="a-ink" d="M-103.9 -46.8L-53.7 -21.7C-49.9 -19.7 -49.9 -16.6 -53.7 -14.7L-62.4 -10.4C-66.2 -8.5 -72.4 -8.5 -76.2 -10.4L-126.4 -35.5C-130.3 -37.4 -130.3 -40.5 -126.4 -42.4L-117.8 -46.8C-113.9 -48.7 -107.7 -48.7 -103.9 -46.8Z"></path>
+    </g>
+    <g id="art-api">
+      <path class="a-ink" d="M6.9 -102.2L38.1 -86.6C41.9 -84.7 41.9 -81.6 38.1 -79.7L29.4 -75.3C25.6 -73.4 19.4 -73.4 15.6 -75.3L-15.6 -90.9C-19.4 -92.8 -19.4 -95.9 -15.6 -97.9L-6.9 -102.2C-3.1 -104.1 3.1 -104.1 6.9 -102.2ZM-83.1 -57.2L-52.0 -41.6C-48.1 -39.7 -48.1 -36.6 -52.0 -34.6L-60.6 -30.3C-64.4 -28.4 -70.6 -28.4 -74.5 -30.3L-105.7 -45.9C-109.5 -47.8 -109.5 -50.9 -105.7 -52.8L-97.0 -57.2C-93.2 -59.1 -87.0 -59.1 -83.1 -57.2ZM-173.2 -12.1L-142.0 3.5C-138.2 5.4 -138.2 8.5 -142.0 10.4L-150.7 14.7C-154.5 16.6 -160.7 16.6 -164.5 14.7L-195.7 -0.9C-199.5 -2.8 -199.5 -5.9 -195.7 -7.8L-187.1 -12.1C-183.2 -14.0 -177.0 -14.0 -173.2 -12.1Z"></path>
+      <path class="a-mid" d="M-38.1 -79.7L-6.9 -64.1C-3.1 -62.2 -3.1 -59.1 -6.9 -57.2L-15.6 -52.8C-19.4 -50.9 -25.6 -50.9 -29.4 -52.8L-60.6 -68.4C-64.4 -70.3 -64.4 -73.4 -60.6 -75.3L-52.0 -79.7C-48.1 -81.6 -41.9 -81.6 -38.1 -79.7ZM-128.2 -34.6L-97.0 -19.1C-93.2 -17.1 -93.2 -14.0 -97.0 -12.1L-105.7 -7.8C-109.5 -5.9 -115.7 -5.9 -119.5 -7.8L-150.7 -23.4C-154.5 -25.3 -154.5 -28.4 -150.7 -30.3L-142.0 -34.6C-138.2 -36.6 -132.0 -36.6 -128.2 -34.6Z"></path>
+      <path class="a-soft" d="M56.3 -70.6L177.5 -10.0C179.9 -8.8 179.9 -6.8 177.5 -5.6L177.5 -5.6C175.1 -4.4 171.3 -4.4 168.9 -5.6L47.6 -66.2C45.2 -67.4 45.2 -69.4 47.6 -70.6L47.6 -70.6C50.0 -71.8 53.9 -71.8 56.3 -70.6ZM11.3 -48.1L96.1 -5.6C98.5 -4.4 98.5 -2.5 96.1 -1.3L96.1 -1.3C93.7 -0.1 89.9 -0.1 87.5 -1.3L2.6 -43.7C0.2 -44.9 0.2 -46.9 2.6 -48.1L2.6 -48.1C5.0 -49.3 8.9 -49.3 11.3 -48.1ZM-33.8 -25.5L103.1 42.9C105.4 44.1 105.4 46.0 103.1 47.2L103.1 47.2C100.7 48.4 96.8 48.4 94.4 47.2L-42.4 -21.2C-44.8 -22.4 -44.8 -24.4 -42.4 -25.5L-42.4 -25.5C-40.0 -26.7 -36.2 -26.7 -33.8 -25.5ZM-78.8 -3.0L21.6 47.2C24.0 48.4 24.0 50.3 21.6 51.5L21.6 51.5C19.3 52.7 15.4 52.7 13.0 51.5L-87.5 1.3C-89.9 0.1 -89.9 -1.8 -87.5 -3.0L-87.5 -3.0C-85.1 -4.2 -81.2 -4.2 -78.8 -3.0ZM-123.8 19.5L-54.6 54.1C-52.2 55.3 -52.2 57.3 -54.6 58.5L-54.6 58.5C-56.9 59.7 -60.8 59.7 -63.2 58.5L-132.5 23.8C-134.9 22.6 -134.9 20.7 -132.5 19.5L-132.5 19.5C-130.1 18.3 -126.2 18.3 -123.8 19.5Z"></path>
+    </g>
+    <g id="art-data">
+      <path class="a-mid" d="M6.9 -102.2L204.4 -3.5C208.2 -1.6 208.2 1.6 204.4 3.5L188.8 11.3C185.0 13.2 178.8 13.2 174.9 11.3L-22.5 -87.5C-26.3 -89.4 -26.3 -92.5 -22.5 -94.4L-6.9 -102.2C-3.1 -104.1 3.1 -104.1 6.9 -102.2Z"></path>
+      <path class="a-line" d="M-62.4 -74.5L149.0 31.2M-98.7 -56.3L112.6 49.4M-135.1 -38.1L76.2 67.5M-171.5 -19.9L39.8 85.7M-207.8 -1.7L3.5 103.9M16.5 -61.1L-155.0 24.7M69.3 -34.6L-102.2 51.1M122.1 -8.2L-49.4 77.5"></path>
+      <path class="a-ink" d="M-41.6 -21.6L-10.4 -6.1C-8.0 -4.9 -8.0 -2.9 -10.4 -1.7L-24.2 5.2C-26.6 6.4 -30.5 6.4 -32.9 5.2L-64.1 -10.4C-66.5 -11.6 -66.5 -13.5 -64.1 -14.7L-50.2 -21.7C-47.8 -22.8 -44.0 -22.8 -41.6 -21.6ZM-8.7 67.5L22.5 83.1C24.9 84.3 24.9 86.3 22.5 87.5L8.7 94.4C6.3 95.6 2.4 95.6 0.0 94.4L-31.2 78.8C-33.6 77.6 -33.6 75.7 -31.2 74.5L-17.3 67.5C-14.9 66.4 -11.1 66.4 -8.7 67.5Z"></path>
+    </g>
+    <g id="art-pipeline">
+      <path class="a-rail" d="M-164.5 -4.3L0.0 77.9L155.9 0.0"></path>
+      <path class="a-ink" d="M-151.6 -10.8L-151.6 -10.8C-144.4 -7.2 -144.4 -1.4 -151.6 2.2L-151.6 2.2C-158.7 5.8 -170.4 5.8 -177.5 2.2L-177.5 2.2C-184.7 -1.4 -184.7 -7.2 -177.5 -10.8L-177.5 -10.8C-170.4 -14.4 -158.7 -14.4 -151.6 -10.8ZM-97.0 16.5L-97.0 16.5C-89.8 20.0 -89.8 25.9 -97.0 29.4L-97.0 29.4C-104.2 33.0 -115.8 33.0 -123.0 29.4L-123.0 29.4C-130.1 25.9 -130.1 20.0 -123.0 16.5L-123.0 16.5C-115.8 12.9 -104.2 12.9 -97.0 16.5ZM-41.6 44.2L-41.6 44.2C-34.4 47.8 -34.4 53.6 -41.6 57.2L-41.6 57.2C-48.7 60.7 -60.4 60.7 -67.5 57.2L-67.5 57.2C-74.7 53.6 -74.7 47.8 -67.5 44.2L-67.5 44.2C-60.4 40.6 -48.7 40.6 -41.6 44.2ZM13.0 71.4L13.0 71.4C20.2 75.0 20.2 80.8 13.0 84.4L13.0 84.4C5.8 88.0 -5.8 88.0 -13.0 84.4L-13.0 84.4C-20.2 80.8 -20.2 75.0 -13.0 71.4L-13.0 71.4C-5.8 67.9 5.8 67.9 13.0 71.4ZM65.0 45.5L65.0 45.5C72.1 49.1 72.1 54.9 64.9 58.5L64.9 58.5C57.8 62.0 46.1 62.0 39.0 58.5L39.0 58.5C31.8 54.9 31.8 49.1 39.0 45.5L39.0 45.5C46.1 41.9 57.8 41.9 65.0 45.5ZM116.9 19.5L116.9 19.5C124.1 23.1 124.1 28.9 116.9 32.5L116.9 32.5C109.7 36.1 98.1 36.1 90.9 32.5L90.9 32.5C83.8 28.9 83.8 23.1 90.9 19.5L90.9 19.5C98.1 15.9 109.7 15.9 116.9 19.5ZM168.9 -6.5L168.9 -6.5C176.0 -2.9 176.0 2.9 168.9 6.5L168.9 6.5C161.7 10.1 150.1 10.1 142.9 6.5L142.9 6.5C135.7 2.9 135.7 -2.9 142.9 -6.5L142.9 -6.5C150.1 -10.1 161.7 -10.1 168.9 -6.5Z"></path>
+    </g>
+    </defs>
+  </svg>
+
   <header class="navbar">
-    <img src="images/webLogo.gif" class="logo" alt="logo" />
+    <a class="brand" href="#home">
+      <svg viewBox="-260 -132 520 292" aria-hidden="true"><use href="#slab"></use></svg>
+      <span>Eren Kangal <small>Software Development Engineer in Test</small></span>
+    </a>
 
-    <div :class="['theme-switch', { active: isDarkMode }]" @click="toggleDarkMode">
-      <div :class="['emoji', { right: isDarkMode }]">
-        {{ isDarkMode ? "🌙" : "☀️" }}
-      </div>
-      <div :class="['switch-thumb', { active: isDarkMode }]"></div>
-    </div>
-    <div class="hamburger" @click="menuOpen = !menuOpen">
-      <span :class="{ 'active': menuOpen }"></span>
-      <span :class="{ 'active': menuOpen }"></span>
-      <span :class="{ 'active': menuOpen }"></span>
-    </div>
+    <button
+      ref="menuToggle"
+      class="menu-toggle"
+      type="button"
+      aria-controls="site-nav"
+      :aria-expanded="menuOpen ? 'true' : 'false'"
+      :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
+      @click="menuOpen = !menuOpen"
+      @keydown.esc="closeMenu"
+    >
+      <span></span><span></span>
+    </button>
 
-    <nav :class="{ open: menuOpen }">
+    <nav id="site-nav" aria-label="Main" :class="{ open: menuOpen }" @keydown.esc="closeMenu">
       <ul>
-        <li v-for="item in navItems" :key="item.text">
-          <a :href="item.href" @click="menuOpen = false">{{ item.text }}</a>
+        <li v-for="item in navItems" :key="item.text" v-cloak>
+          <a
+            :href="item.href"
+            :aria-current="activeSection === item.href.slice(1) ? 'true' : null"
+            @click="menuOpen = false"
+          >{{ item.text }}</a>
         </li>
       </ul>
-      <div class="mobile-theme-switch" @click="toggleDarkMode">
-        <div :class="['emoji', { right: isDarkMode }]">
-          {{ isDarkMode ? "🌙" : "☀️" }}
-        </div>
-        <div :class="['switch-thumb', { active: isDarkMode }]"></div>
-      </div>
     </nav>
+
+    <button
+      class="theme-switch"
+      type="button"
+      aria-label="Dark theme"
+      :aria-pressed="isDarkMode ? 'true' : 'false'"
+      @click="toggleDarkMode"
+    >
+      <svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5"></circle><path d="M11 2.5a8.5 8.5 0 0 1 0 17z"></path></svg>
+    </button>
   </header>
 
-  <section class="firstPage" id="home">
-    <div class="interior">
-      <h1>Hi, I'm Eren</h1>
-      <p>Your friendly Neighborhood Programmer</p>
-      <span>based in</span>
-      <img src="images/turkeyFlag.png" class="flag" />
-    </div>
-  </section>
+  <main id="main">
+    <section class="hero" id="home" v-pre>
+      <div class="hero-text">
+        <h1>Hello there, I'm Eren <span class="wave">👋</span></h1>
+        <p class="hero-slogan">Your friendly Neighborhood Programmer</p>
+        <p class="hero-place">based in <img src="images/turkeyFlag.png" alt="Turkey" width="450" height="300" /></p>
+      </div>
 
-  <section class="aboutMe" id="aboutMe">
-    <h2>About Me</h2>
-    <div class="about-layout animate-on-scroll">
+      <!-- The layers open a little while the page scrolls (see motion.js) -->
+      <div class="stack" aria-hidden="true">
+        <svg class="layer" style="--i: 3" viewBox="-260 -132 520 292"><use href="#slab"></use><use class="art" href="#art-pipeline"></use></svg>
+        <svg class="layer" style="--i: 2" viewBox="-260 -132 520 292"><use href="#slab"></use><use class="art" href="#art-data"></use></svg>
+        <svg class="layer" style="--i: 1" viewBox="-260 -132 520 292"><use href="#slab"></use><use class="art" href="#art-api"></use></svg>
+        <svg class="layer" style="--i: 0" viewBox="-260 -132 520 292"><use href="#slab"></use><use class="art" href="#art-ui"></use></svg>
+      </div>
+    </section>
+
+    <section class="section about" id="aboutMe" v-cloak>
       <div class="about-photo">
-        <img src="images/ImageOfMe.jpg" alt="Portrait of Eren Kangal" />
-        <span>Software Development Engineer in Test</span>
+        <div class="photo-stack">
+          <span class="photo-sheet" style="--k: 2"></span>
+          <span class="photo-sheet" style="--k: 1"></span>
+          <div class="photo-frame">
+            <img src="images/eren-kangal.webp" alt="Portrait of Eren Kangal" width="531" height="709" />
+          </div>
+        </div>
       </div>
       <div class="about-content">
-        <p>{{ aboutMe.intro }}</p>
-        <p>{{ aboutMe.current }}</p>
-        <p>{{ aboutMe.background }}</p>
-        <div class="about-focus" aria-label="Areas of focus">
-          <span v-for="item in aboutMe.focus" :key="item">{{ item }}</span>
-        </div>
+        <h2>About Me</h2>
+        <p class="about-role">{{ aboutMe.role }}</p>
+        <p v-for="text in aboutMe.story" :key="text" class="about-story">
+          <template v-for="word in text.split(' ')"><span>{{ word }}</span>{{ ' ' }}</template>
+        </p>
+        <ul class="about-focus" aria-label="Areas of focus">
+          <li v-for="item in aboutMe.focus" :key="item">{{ item }}</li>
+        </ul>
         <div class="cv-downloads" role="group" aria-label="Download my CV">
           <a
-                  v-for="cv in cvDownloads"
-                  :key="cv.language"
-                  :href="cv.path"
-                  :download="cv.path.split('/').pop()"
-                  :lang="cv.language"
-                  class="cv-button"
-                  :aria-label="cv.language === 'tr'
-      ? 'Türkçe CV indir (PDF)'
-      : 'Download English CV (PDF)'"
+            v-for="cv in cvDownloads"
+            :key="cv.language"
+            :href="cv.path"
+            :download="cv.path.split('/').pop()"
+            :lang="cv.language"
+            class="button"
           >
-            <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    aria-hidden="true"
-            >
-              <path
-                      d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-              />
-            </svg>
-
-            <span>{{ cv.label }}</span>
-            <span class="cv-format">PDF</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"></path></svg>
+            {{ cv.label }} (PDF)
           </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="skills" id="skills">
-    <h3>Skills</h3>
-    <div class="skillTitles animate-on-scroll">
-      <div class="ability" v-for="category in skills" :key="category.title">
-        <h2>{{ category.title }}</h2>
-        <p v-for="item in category.items" :key="item.name">
-          {{ item.name }} : <span>{{ item.level }}</span>
-        </p>
-      </div>
-    </div>
-  </section>
+    <section class="section experience" id="experience" v-cloak>
+      <h2 class="reveal">Experience</h2>
+      <ol class="jobs reveal">
+        <li v-for="job in experience" :key="job.role">
+          <p class="job-dates">{{ job.dates }}</p>
+          <div>
+            <h3>{{ job.role }}</h3>
+            <p class="job-place">{{ job.place }}</p>
+            <p v-if="job.text" class="job-text">{{ job.text }}</p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-  <section class="projects" id="projects">
-    <h3>Projects</h3>
-    
-    <!-- Project Filters -->
-    <div class="projectFilters animate-on-scroll">
-      <div class="searchBox">
-        <input 
-          v-model="projectFilters.search" 
-          @input="filterProjects"
-          type="text" 
-          placeholder="Search projects..." 
-          class="searchInput"
-        />
+    <section class="section skills" id="skills" v-cloak>
+      <div class="skills-head reveal">
+        <h2>Skills</h2>
+        <p>Testing is my day job, and <strong>Playwright</strong> is one of my strongest tools: web and API tests in TypeScript, the Page Object Model, CI integration and reporting.</p>
       </div>
-      <div class="filterButtons">
-        <select v-model="projectFilters.technology" @change="filterProjects" class="filterSelect">
-          <option value="all">All Technologies</option>
-          <option v-for="tech in availableTechnologies" :key="tech" :value="tech">{{ tech }}</option>
-        </select>
-        <button @click="clearFilters" class="clearFilters">Clear Filters</button>
-      </div>
-    </div>
-    
-    <div class="projectGrid animate-on-scroll">
-      <div class="projectCard" v-for="project in filteredProjects" :key="project.id">
-        <div class="projectImage">
-          <img :src="project.image" :alt="project.title" />
-        </div>
-        <div class="projectContent">
-          <h4>{{ project.title }}</h4>
-          <p>{{ project.description }}</p>
-          <div class="projectTech">
-            <span v-for="tech in project.technologies" :key="tech" class="techTag">{{ tech }}</span>
-          </div>
-          <div class="projectLinks">
-            <a
-                    v-for="link in project.links"
-                    :key="link.url"
-                    :href="link.url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="projectLink"
-            >
-              <img :src="link.icon" alt="" aria-hidden="true" />
-              {{ link.label }}
-            </a>
-          </div>
+
+      <div class="skillTitles reveal">
+        <div class="ability" v-for="category in skills" :key="category.title">
+          <h3>{{ category.title }}</h3>
+          <dl>
+            <div v-for="item in category.items" :key="item.name" :class="{ highlight: item.highlight }">
+              <dt>{{ item.name }}</dt>
+              <dd>{{ item.level }}</dd>
+            </div>
+          </dl>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="contact" id="contact">
-    <h1>Contact</h1>
+    <section class="section projects" id="projects" v-cloak>
+      <div class="projects-head reveal">
+        <h2>Projects</h2>
 
-    <div class="logolar">
-      <a :href="social.linkedin" target="_blank">
-        <img src="images/linkedin.png" class="icon" alt="linkedin" />
-      </a>
-      <a :href="social.instagram" target="_blank">
-        <img src="images/instagramLogo.png" class="icon" alt="instagram" />
-      </a>
-      <a :href="social.twitter" target="_blank">
-        <img src="images/twitterLogo.png" class="icon" alt="twitter" />
-      </a>
-      <a :href="social.github" target="_blank">
-        <img src="images/github.png" class="icon" alt="github" />
-      </a>
-    </div>
-
-    <div class="contactForm">
-      <h2>Mail Me</h2>
-      
-      <!-- Success Message -->
-      <div v-if="formStatus.submitted" class="form-success">
-        <p>✅ Thank you for your message! I'll get back to you soon.</p>
+        <!-- Project Filters -->
+        <div class="projectFilters" role="search" aria-label="Filter projects">
+          <label class="field">
+            <span>Search</span>
+            <input
+              v-model="projectFilters.search"
+              type="search"
+              placeholder="Search projects..."
+              class="searchInput"
+            />
+          </label>
+          <label class="field">
+            <span>Technology</span>
+            <select v-model="projectFilters.technology" class="filterSelect">
+              <option value="all">All Technologies</option>
+              <option v-for="tech in availableTechnologies" :key="tech" :value="tech">{{ tech }}</option>
+            </select>
+          </label>
+          <button type="button" @click="clearFilters" class="clearFilters" :disabled="!hasActiveFilters">Clear Filters</button>
+        </div>
       </div>
-      
-      <!-- Error Message -->
-      <div v-if="formStatus.error" class="form-error">
-        <p>❌ {{ formStatus.error }}</p>
+
+      <p class="visually-hidden" role="status">{{ filteredProjects.length }} of {{ projects.length }} projects shown</p>
+
+      <transition-group tag="div" name="project" class="projectGrid reveal">
+        <article class="projectCard" v-for="project in filteredProjects" :key="project.id">
+          <div class="projectLogos" aria-hidden="true">
+            <span v-for="logo in project.logos" :key="logo"><img :src="logo" alt="" loading="lazy" /></span>
+          </div>
+          <div class="projectContent">
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+            <ul class="projectTech" aria-label="Technologies">
+              <li v-for="tech in project.technologies" :key="tech">{{ tech }}</li>
+            </ul>
+          </div>
+          <ul class="projectLinks" aria-label="Links">
+            <li v-for="link in project.links" :key="link.url">
+              <a :href="link.url" target="_blank" rel="noopener noreferrer" class="projectLink">
+                {{ link.label }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+              </a>
+            </li>
+          </ul>
+        </article>
+      </transition-group>
+
+      <p v-if="!filteredProjects.length" class="projects-empty">No project matches these filters.</p>
+    </section>
+
+    <section class="section contact" id="contact" v-cloak>
+      <div class="contact-intro reveal">
+        <h2>Contact</h2>
+        <p>I'm based in Ankara, Turkey. Send me a message, or find me on:</p>
+        <ul class="socials">
+          <li><a :href="social.linkedin" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>LinkedIn</a></li>
+          <li><a :href="social.github" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>GitHub</a></li>
+          <li><a :href="social.instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></svg>Instagram</a></li>
+          <li><a :href="social.twitter" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg>Twitter</a></li>
+        </ul>
       </div>
-      
-      <form @submit="submitForm" class="contact-form">
-        <input 
-          v-model="form.name" 
-          type="text" 
-          name="name" 
-          placeholder="Name" 
-          required 
-        />
-        <input 
-          v-model="form.email" 
-          type="email" 
-          name="email" 
-          placeholder="Email" 
-          required 
-        />
-        <textarea 
-          v-model="form.message" 
-          name="message" 
-          rows="5" 
-          placeholder="Your Message..." 
-          required
-        ></textarea>
-        <button type="submit" :disabled="formStatus.loading">
-          <span v-if="formStatus.loading">Sending...</span>
-          <span v-else>Send</span>
-        </button>
-      </form>
 
-    </div>
-  </section>
-  <a v-show="showButton" href="#" class="top"></a>
+      <div class="contactForm reveal">
+        <form @submit="submitForm" class="contact-form">
+          <label class="field">
+            <span>Name</span>
+            <input v-model="form.name" type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input v-model="form.email" type="email" name="email" autocomplete="email" required />
+          </label>
+          <label class="field">
+            <span>Message</span>
+            <textarea v-model="form.message" name="message" rows="5" required></textarea>
+          </label>
+          <button type="submit" class="button button-solid" :disabled="formStatus.loading">
+            {{ formStatus.loading ? "Sending..." : "Send" }}
+          </button>
+        </form>
 
+        <!-- Success and error messages -->
+        <p v-if="formStatus.submitted" class="form-success" role="status">Thank you for your message! I'll get back to you soon.</p>
+        <p v-if="formStatus.error" class="form-error" role="alert">{{ formStatus.error }}</p>
+      </div>
+    </section>
+
+    <a v-show="showButton" href="#home" class="top" aria-label="Back to top" v-cloak>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m-6 6 6-6 6 6"></path></svg>
+    </a>
+  </main>
 </div>
 </body>
 </html>
