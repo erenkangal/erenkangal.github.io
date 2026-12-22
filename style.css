@@ -20,6 +20,7 @@
     --ink: #14171A;
     --dim: #535A61;
     --line: #C4CACF;
+    --unread: #7B828A;      /* About text before it is reached, still readable */
     --raised: #FAFBFB;      /* top face of a slab, inputs */
     --side-a: #A9B0B7;      /* slab sides, dark and light */
     --side-b: #D5D9DD;
@@ -44,6 +45,7 @@
     --ink: #EEF0F2;
     --dim: #9BA3AB;
     --line: #2C3238;
+    --unread: #666E76;
     --raised: #24282D;
     --side-a: #101214;
     --side-b: #191C20;
@@ -251,7 +253,7 @@ img, svg { display: block; }
 .stack { position: relative; height: calc(var(--S) * .97); transform: translateY(calc(var(--open, 0) * var(--S) * -.06)); }
 .layer { position: absolute; inset: 0 0 auto; width: 100%; overflow: visible; transform: translateY(calc(var(--i) * var(--step))); }
 .layer:not(:last-child) .art { opacity: calc(var(--open, 0) * 3); }     /* the inner drawings appear as the gaps open */
-.hero + .section { padding-top: clamp(32px, 4vw, 48px); }
+.hero + .section { padding-top: clamp(24px, 6vw, 88px); }
 
 @media (max-width: 760px) {
     .hero { --S: min(300px, 76vw, 42 * var(--vh)); grid-template-columns: minmax(0, 1fr); align-content: center; gap: 48px; min-height: calc(100 * var(--vh) - var(--nav)); }
@@ -271,29 +273,30 @@ img, svg { display: block; }
 
 /* ---------- About ---------- */
 .about {
+    --S: min(500px, 40vw, 74 * var(--vh));                     /* the photo lines up with the stack in the opening */
     display: grid;
-    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-    gap: clamp(40px, 7vw, 104px);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) min(500px, 40vw);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
 }
-.about-photo img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: center 20%;
-    border-radius: 30px;
-    box-shadow: 0 14px 0 var(--side-a);
-}
-.dark-mode .about-photo img { box-shadow: 0 14px 0 var(--raised); }
-.about-content p { max-width: 38em; margin-top: 18px; color: var(--dim); }
-.about-content .about-role { margin: 10px 0 26px; font-size: 20px; font-weight: 600; line-height: 1.35; color: var(--ink); }
-.about-focus { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 28px; font-weight: 600; }
-.cv-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+/* It stays in place while the text beside it is read. motion.js draws its layers and turns it. */
+.about-photo { position: sticky; top: calc(var(--nav) + (100 * var(--vh) - var(--nav) - var(--S) * 1.04) / 2); grid-area: 1 / 2; justify-self: center; width: var(--S); height: calc(var(--S) * 1.04); }
+.about-photo svg { width: 100%; overflow: visible; }
+.about-photo img { position: absolute; top: 0; left: 10%; width: 80%; height: var(--S); object-fit: cover; object-position: center 20%; }
+.photo-edge { fill: url(#photo-side); }
+.dark-mode .about-photo { --side-a: #1F2327; --side-b: #2E343A; }
+.about-content { grid-area: 1 / 1; }
+.about-role { margin-top: 12px; font-size: 20px; font-weight: 600; line-height: 1.35; }
+.about-story { margin-top: 1.1em; font-size: clamp(24px, 2.3vw, 31px); font-weight: 500; line-height: 1.36; letter-spacing: -.02em; }
+.about-role + .about-story { margin-top: 1.3em; }
+.about-story span { white-space: nowrap; color: var(--unread); transition: color .35s; }
+.about-story .is-lit { color: inherit; }
+.about-focus { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 44px; font-size: 16px; font-weight: 600; }
+.cv-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
 @media (max-width: 760px) {
-    .about { grid-template-columns: 1fr; }
-    .about-photo { width: min(240px, 64vw); }
+    .about { --S: min(300px, 76vw, 60 * var(--vh)); grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .about-photo, .about-content { position: relative; top: auto; grid-area: auto; }
 }
 
 /* ---------- Experience ---------- */

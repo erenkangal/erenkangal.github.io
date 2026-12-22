@@ -27,9 +27,11 @@ const app = Vue.createApp({
       // ABOUT ME
       aboutMe: {
         role: "Software Development Engineer in Test at Innova Bilişim",
-        intro: "I'm Eren, a Computer Engineering graduate from TED University in 2024. I build reliable software by combining development experience with a practical approach to testing.",
-        current: "At Innova Bilişim, I have worked on web, mobile, and API testing since November 2024. In my latest project I write end-to-end and API tests with Playwright and TypeScript. I also use Selenium, Java, SOAP UI, Groovy, Jenkins, and SQL.",
-        background: "Before that, I worked on backend development at Türk Telekom as a Long-Term Intern, where I gained hands-on experience with Java and SQL.",
+        story: [
+          "I'm Eren, a Computer Engineering graduate from TED University in 2024. I build reliable software by combining development experience with a practical approach to testing.",
+          "At Innova Bilişim, I have worked on web, mobile, and API testing since November 2024. In my latest project I write end-to-end and API tests with Playwright and TypeScript. I also use Selenium, Java, SOAP UI, Groovy, Jenkins, and SQL.",
+          "Before that, I worked on backend development at Türk Telekom as a Long-Term Intern, where I gained hands-on experience with Java and SQL."
+        ],
         focus: ["Playwright", "Test Automation", "API Testing", "TypeScript", "Java", "CI/CD", "SQL"]
       },
 

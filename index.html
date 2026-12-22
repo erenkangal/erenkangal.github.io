@@ -150,15 +150,23 @@
     </section>
 
     <section class="section about" id="aboutMe" v-cloak>
-      <div class="about-photo reveal">
-        <img src="images/eren-kangal.webp" alt="Portrait of Eren Kangal" width="531" height="709" loading="lazy" />
+      <div class="about-photo">
+        <svg viewBox="-250 -250 500 560" aria-hidden="true">
+          <linearGradient id="photo-side" gradientUnits="userSpaceOnUse">
+            <stop class="side-a" offset=".45"></stop><stop class="side-b" offset=".55"></stop>
+          </linearGradient>
+          <g v-for="layer in 3" :key="layer">
+            <path class="photo-edge"></path><path class="a-top"></path>
+          </g>
+        </svg>
+        <img src="images/eren-kangal.webp" alt="Portrait of Eren Kangal" width="531" height="709" />
       </div>
-      <div class="about-content reveal">
+      <div class="about-content">
         <h2>About Me</h2>
         <p class="about-role">{{ aboutMe.role }}</p>
-        <p>{{ aboutMe.intro }}</p>
-        <p>{{ aboutMe.current }}</p>
-        <p>{{ aboutMe.background }}</p>
+        <p v-for="text in aboutMe.story" :key="text" class="about-story">
+          <template v-for="word in text.split(' ')"><span>{{ word }}</span>{{ ' ' }}</template>
+        </p>
         <ul class="about-focus" aria-label="Areas of focus">
           <li v-for="item in aboutMe.focus" :key="item">{{ item }}</li>
         </ul>
@@ -302,11 +310,11 @@
         <p v-if="formStatus.error" class="form-error" role="alert">{{ formStatus.error }}</p>
       </div>
     </section>
-  </main>
 
-  <a v-show="showButton" href="#home" class="top" aria-label="Back to top" v-cloak>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m-6 6 6-6 6 6"></path></svg>
-  </a>
+    <a v-show="showButton" href="#home" class="top" aria-label="Back to top" v-cloak>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m-6 6 6-6 6 6"></path></svg>
+    </a>
+  </main>
 </div>
 </body>
 </html>
