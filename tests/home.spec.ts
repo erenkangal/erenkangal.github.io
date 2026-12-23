@@ -36,6 +36,21 @@ test('both CVs can be downloaded', async ({ portfolio, page }) => {
   }
 });
 
+test('recovers when the browser still holds the app.js of an older release', async ({ page }) => {
+  let requests = 0;
+  await page.route('**/app.js', async route => {
+    requests += 1;
+    if (requests > 1) return route.continue();
+    const response = await route.fetch();
+    // An older release does not know what the new page asks for
+    await route.fulfill({ response, body: (await response.text()).replace('timeline()', 'olderName()') });
+  });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Hello there/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Experience' })).toBeAttached();
+  expect(requests).toBeGreaterThan(1);
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 664 } });
 

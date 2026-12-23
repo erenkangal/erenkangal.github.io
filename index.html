@@ -327,5 +327,18 @@
     </a>
   </main>
 </div>
+<script>
+  /* For a few minutes after a release, a browser can still hold the previous app.js. It does not fit the new page,
+     which then stays empty. In that case, get the files again and reload, once. */
+  addEventListener("load", async () => {
+    try {
+      if (document.querySelector("#app h1")) return sessionStorage.removeItem("refreshed");
+      if (sessionStorage.getItem("refreshed")) return;
+      sessionStorage.setItem("refreshed", "yes");
+      await Promise.all(["app.js", "motion.js", "style.css"].map(file => fetch(file, { cache: "reload" })));
+      location.reload();
+    } catch (e) {}
+  });
+</script>
 </body>
 </html>
