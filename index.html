@@ -180,17 +180,37 @@
     </section>
 
     <section class="section experience" id="experience" v-cloak>
-      <h2 class="reveal">Experience</h2>
-      <ol class="jobs reveal">
-        <li v-for="job in experience" :key="job.role">
-          <p class="job-dates">{{ job.dates }}</p>
-          <div>
-            <h3>{{ job.role }}</h3>
-            <p class="job-place">{{ job.place }}</p>
-            <p v-if="job.text" class="job-text">{{ job.text }}</p>
-          </div>
-        </li>
-      </ol>
+      <div class="experience-head reveal">
+        <h2>Experience</h2>
+        <ul class="legend" aria-label="What the bars mean">
+          <li v-for="(label, type) in experienceTypes" :key="type"><span class="bar" :class="type"></span>{{ label }}</li>
+        </ul>
+      </div>
+      <div class="timeline reveal" :style="{ '--year': timeline.yearWidth }">
+        <div class="timeline-years" aria-hidden="true">
+          <span v-for="{ year, width } in timeline.years" :key="year" :style="{ width }"><b>{{ year }}</b></span>
+        </div>
+        <ol>
+          <li v-for="{ job, dates, length, bar } in timeline.jobs" :key="job.start" class="job" :class="{ 'is-open': job.open }">
+            <div class="job-row">
+              <h3>
+                <button type="button" :aria-expanded="Boolean(job.open)" :aria-controls="'job-' + job.start" @click="job.open = !job.open">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>{{ job.role }}
+                </button>
+              </h3>
+              <p class="job-place">{{ job.place }}</p>
+              <p class="job-dates">{{ dates }}</p>
+              <div class="job-track" aria-hidden="true"><span class="bar" :class="job.type" :style="bar"></span></div>
+            </div>
+            <div class="job-detail" :id="'job-' + job.start">
+              <div>
+                <p class="job-length">{{ experienceTypes[job.type] }}, {{ length }}</p>
+                <p v-if="job.text">{{ job.text }}</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section class="section skills" id="skills" v-cloak>

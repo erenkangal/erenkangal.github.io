@@ -36,32 +36,48 @@ const app = Vue.createApp({
       },
 
       // EXPERIENCE
+      // start and end are "year-month". Leave end out while it is still going on: the bar then reaches today.
+      experienceTypes: {
+        work: "Work",
+        internship: "Internship",
+        education: "Education"
+      },
       experience: [
         {
-          dates: "Nov 2024 – now",
+          type: "work",
+          start: "2024-11",
           role: "Software Development Engineer in Test",
           place: "Innova Bilişim",
-          text: "Web, mobile and API testing with Playwright, TypeScript, Selenium, Java, SOAP UI, Groovy, Jenkins and Oracle SQL."
+          text: "Web, mobile and API testing with Playwright, TypeScript, Selenium, Java, SOAP UI, Groovy, Jenkins and Oracle SQL.",
+          open: true
         },
         {
-          dates: "Sep 2023 – Jun 2024",
+          type: "internship",
+          start: "2023-09",
+          end: "2024-06",
           role: "Junior Back-End Developer",
           place: "Türk Telekom, long-term internship",
           text: "Backend development with Java and SQL, tracked in Jira."
         },
         {
-          dates: "Jul 2023 – Aug 2023",
+          type: "internship",
+          start: "2023-07",
+          end: "2023-08",
           role: "IT Intern",
           place: "Türk Telekom"
         },
         {
-          dates: "Jan 2023 – Feb 2023",
+          type: "internship",
+          start: "2023-01",
+          end: "2023-02",
           role: "Web Developer Intern",
           place: "Lenora Bilişim",
           text: "HTML, CSS and basic Vue.js. Built a personal portfolio website."
         },
         {
-          dates: "Oct 2020 – Jun 2024",
+          type: "education",
+          start: "2020-10",
+          end: "2024-06",
           role: "Computer Engineering",
           place: "TED University",
           text: "Senior project: TripWitch, a route optimization app built with Flutter and Firebase."
@@ -242,6 +258,52 @@ const app = Vue.createApp({
   },
 
   computed: {
+    // Turns the start and end of each experience into a bar on an axis that runs from the first year to today
+    timeline() {
+      const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const toMonth = date => {
+        const [year, month] = date.split("-").map(Number);
+        return year * 12 + month - 1;
+      };
+      const toText = month => `${names[month % 12]} ${Math.floor(month / 12)}`;
+      const count = (number, unit) => (number ? `${number} ${unit}${number > 1 ? "s" : ""}` : "");
+
+      const now = new Date();
+      const thisMonth = now.getFullYear() * 12 + now.getMonth();
+      const today = thisMonth + now.getDate() / 31;
+      const axisStart = Math.floor(Math.min(...this.experience.map(job => toMonth(job.start))) / 12) * 12;
+      const axisLength = today - axisStart;
+      const percent = months => `${(months / axisLength) * 100}%`;
+
+      const jobs = this.experience.map(job => {
+        const start = toMonth(job.start);
+        const last = job.end ? toMonth(job.end) : thisMonth;
+        const length = last - start + 1;
+        return {
+          job,
+          dates: `${toText(start)} – ${job.end ? toText(last) : "now"}`,
+          length: [count(Math.floor(length / 12), "year"), count(length % 12, "month")].filter(Boolean).join(" "),
+          bar: {
+            left: percent(start - axisStart),
+            width: percent((job.end ? Math.min(last + 1, today) : today) - start)
+          }
+        };
+      });
+
+      // At most eight year labels, so that they still fit on a phone in later years
+      const step = Math.ceil(axisLength / 12 / 8) * 12;
+      const years = [];
+      for (let month = 0; month < axisLength; month += step) {
+        years.push({ year: (axisStart + month) / 12, width: percent(Math.min(step, axisLength - month)) });
+      }
+
+      return {
+        jobs: jobs.sort((a, b) => b.job.start.localeCompare(a.job.start)),
+        years,
+        yearWidth: percent(12)
+      };
+    },
+
     hasActiveFilters() {
       return this.projectFilters.search !== "" || this.projectFilters.technology !== "all";
     },
