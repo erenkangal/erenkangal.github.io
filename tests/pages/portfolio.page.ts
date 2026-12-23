@@ -12,6 +12,10 @@ export class PortfolioPage {
   readonly photoFrame: Locator;
   readonly storyWords: Locator;
 
+  readonly jobs: Locator;
+  readonly axis: Locator;
+  readonly legend: Locator;
+
   readonly search: Locator;
   readonly technology: Locator;
   readonly clearFilters: Locator;
@@ -33,6 +37,10 @@ export class PortfolioPage {
     this.photoFrame = page.locator('.photo-frame');
     this.storyWords = page.locator('.about-story span');
 
+    this.jobs = page.locator('#experience ol').getByRole('listitem');
+    this.axis = page.locator('.timeline-years');
+    this.legend = page.getByRole('list', { name: 'What the bars mean' }).getByRole('listitem');
+
     this.search = page.getByRole('searchbox', { name: 'Search' });
     this.technology = page.getByRole('combobox', { name: 'Technology' });
     this.clearFilters = page.getByRole('button', { name: 'Clear Filters' });
@@ -53,6 +61,17 @@ export class PortfolioPage {
 
   heading(section: Section) {
     return this.page.getByRole('heading', { name: section, exact: true });
+  }
+
+  /** One row of the Experience timeline, found by its role. */
+  job(role: string) {
+    const row = this.jobs.filter({ has: this.page.getByRole('heading', { name: role }) });
+    return {
+      button: row.getByRole('button', { name: role }),
+      track: row.locator('.job-track'),
+      bar: row.locator('.job-track .bar'),
+      detail: row.locator('.job-detail'),
+    };
   }
 
   /** Uses the navigation the way a visitor would, opening the menu first on small screens. */
